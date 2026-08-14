@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <Folder>
+      <name>الحوض الأول</name>
+      <Placemark>
+        <name>1023</name>
+        <description>رقم الحيازة: 1023
+اسم المالك: أحمد علي
+الرقم القومي: 29001011234567
+اسم الجمعية: جمعية النور
+اسم الحوض: الحوض الأول
+رقم الأرض: 5
+فدان: 2
+قيراط: 10
+سهم: 5
+المساحة: 2.5 فدان
+نوع الزرع: قمح
+نوع الإصلاح: ملكية
+ملاحظات: لا يوجد</description>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>
+                31.0,30.0,0 31.001,30.0,0 31.001,30.001,0 31.0,30.001,0 31.0,30.0,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>1023</name>
+        <description>رقم الحيازة: 1023 مكرر</description>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>
+                31.002,30.0,0 31.003,30.0,0 31.003,30.001,0 31.002,30.001,0 31.002,30.0,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>a1b2c3d4-e5f6-4789-a012-3456789abcde</name>
+        <description>لا يوجد وصف</description>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>
+                31.004,30.0,0 31.005,30.0,0 31.005,30.001,0 31.004,30.001,0 31.004,30.0,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>Untitled Polygon</name>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>
+                31.006,30.0,0 31.007,30.0,0 31.007,30.001,0 31.006,30.001,0 31.006,30.0,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>محمد سعيد</name>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>
+                31.008,30.0,0 31.009,30.0,0 31.009,30.001,0 31.008,30.001,0 31.008,30.0,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>2050</name>
+        <description>رقم الحيازة: 2050</description>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>
