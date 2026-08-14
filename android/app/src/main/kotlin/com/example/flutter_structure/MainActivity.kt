@@ -1,4 +1,4 @@
-package com.example.flutter_structure
+package com.example.kml_manger_app
 
 import io.flutter.embedding.android.FlutterActivity
 

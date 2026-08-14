@@ -5,12 +5,12 @@ plugins {
 }
 
 android {
-    namespace = "com.example.flutter_structure"
+    namespace = "com.example.kml_manger_app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
     defaultConfig {
-        applicationId = "com.example.flutter_structure"
+        applicationId = "com.example.kml_manger_app"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
@@ -39,12 +39,12 @@ android {
         create("development") {
             dimension = "default"
             applicationIdSuffix = ".dev"
-            resValue("string", "app_name", "My App Dev") // app name with Dev
+            resValue("string", "app_name", "kmlManger Dev") // app name with Dev
         }
         create("production") {
             dimension = "default"
             // no suffix for production
-            resValue("string", "app_name", "My App") // clean app name
+            resValue("string", "app_name", "kmlManger") // clean app name
         }
     }
 }
