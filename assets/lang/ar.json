@@ -56,5 +56,28 @@
     "footer": {
       "made_with_love": "صُنع بـ ❤ بواسطة"
     }
+  },
+  "kml_import": {
+    "title": "استيراد ملف KML",
+    "dropzone_title": "استيراد ملف KML",
+    "dropzone_subtitle": "اختر ملف KML مُصدَّر من Google Earth لتحليل قطع الأرض الموجودة به.",
+    "select_file": "اختيار ملف",
+    "analyzing": "جاري تحليل ملف KML...",
+    "problems_list_title": "المشاكل",
+    "search_hint": "بحث بالعنوان...",
+    "filter_all": "الكل",
+    "no_problems_found": "لا توجد نتائج مطابقة للفلتر الحالي.",
+    "stats": {
+      "total": "إجمالي القطع",
+      "ok": "بدون مشاكل"
+    },
+    "problem_categories": {
+      "empty_title": "عنوان فارغ",
+      "uuid_title": "ID تلقائي من Google Earth",
+      "arabic_name_title": "اسم عربي بدل ID",
+      "duplicate_id": "ID مكرر",
+      "no_geometry": "بدون geometry",
+      "no_description": "بدون وصف"
+    }
   }
 }

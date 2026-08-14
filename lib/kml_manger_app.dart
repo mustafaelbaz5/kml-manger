@@ -31,7 +31,7 @@ class KmlMangerApp extends StatelessWidget {
                 supportedLocales: context.supportedLocales,
                 locale: settings.locale, // driven by cubit
                 debugShowCheckedModeBanner: false,
-                initialRoute: Routes.aboutScreen,
+                initialRoute: Routes.kmlImportScreen,
                 onGenerateRoute: AppRouter.generateRoute,
                 title: AppConfig.appName,
                 // font family injected into both themes

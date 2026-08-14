@@ -56,5 +56,28 @@
     "footer": {
       "made_with_love": "Made with ❤ by"
     }
+  },
+  "kml_import": {
+    "title": "Import KML File",
+    "dropzone_title": "Import a KML File",
+    "dropzone_subtitle": "Select a KML file exported from Google Earth to analyze its parcels.",
+    "select_file": "Select File",
+    "analyzing": "Analyzing KML file...",
+    "problems_list_title": "Problems",
+    "search_hint": "Search by title...",
+    "filter_all": "All",
+    "no_problems_found": "No problems match the current filter.",
+    "stats": {
+      "total": "Total Parcels",
+      "ok": "No Issues"
+    },
+    "problem_categories": {
+      "empty_title": "Empty Title",
+      "uuid_title": "Auto-generated ID",
+      "arabic_name_title": "Arabic Name Instead of ID",
+      "duplicate_id": "Duplicate ID",
+      "no_geometry": "No Geometry",
+      "no_description": "No Description"
+    }
   }
 }

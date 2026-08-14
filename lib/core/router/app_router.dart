@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:kml_manger_app/core/router/routes.dart';
 import 'package:kml_manger_app/features/about/ui/about_screen.dart';
+import 'package:kml_manger_app/features/kml_manager/ui/kml_import_screen.dart';
 
 class AppRouter {
   AppRouter._();
@@ -11,6 +12,8 @@ class AppRouter {
     switch (settings.name) {
       case Routes.aboutScreen:
         return _buildRoute(const AboutScreen(), settings);
+      case Routes.kmlImportScreen:
+        return _buildRoute(const KmlImportScreen(), settings);
       // case Routes.onboarding:
       //   return _buildRoute(const OnboardingScreen(), settings);
       // case Routes.home:

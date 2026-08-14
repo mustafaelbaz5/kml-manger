@@ -17,7 +17,7 @@ class AppSettingsState extends Equatable {
   /// Default state
   factory AppSettingsState.initial() => const AppSettingsState(
         themeMode: ThemeMode.system,
-        locale: Locale('en'),
+        locale: Locale('ar'),
       );
 
   /// Font family derived from locale — no manual switching needed
