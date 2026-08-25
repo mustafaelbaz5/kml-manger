@@ -1,22 +1,17 @@
+import 'package:dio/dio.dart';
 import 'package:kml_manger_app/core/errors/failure.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'exceptions.dart' hide NotFoundException;
-import 'handlers/supabase_handler.dart';
+import 'handlers/dio_handler.dart';
 
 class ErrorHandler {
   /// Call this in your data sources — throws AppException
   static Never handleException(final dynamic error) {
     if (error is AppException) throw error;
 
-    if (error is AuthException ||
-        error is PostgrestException ||
-        error is StorageException) {
-      throw SupabaseHandler.handle(error);
+    if (error is DioException) {
+      throw DioHandler.handle(error);
     }
-
-    // Future: FirebaseHandler.handle(error)
-    // Future: ApiHandler.handle(error)
 
     throw ServerException(message: error?.toString() ?? 'Unknown error.');
   }
@@ -28,10 +23,8 @@ class ErrorHandler {
   }
 
   static AppException _toException(final dynamic error) {
-    if (error is AuthException ||
-        error is PostgrestException ||
-        error is StorageException) {
-      return SupabaseHandler.handle(error);
+    if (error is DioException) {
+      return DioHandler.handle(error);
     }
     return ServerException(message: error?.toString() ?? 'Unknown error.');
   }

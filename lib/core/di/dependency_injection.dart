@@ -7,7 +7,10 @@ import 'package:get_it/get_it.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 
 import '../config/app_config.dart';
+import '../service/python_service_config.dart';
+import '../service/python_service_manager.dart';
 import '../service/secure_storage.dart';
+import '../../features/kml_manager/data/kml_repository.dart';
 
 final getIt = GetIt.instance;
 
@@ -36,9 +39,27 @@ Future<void> setUpDependencies() async {
     ),
   );
 
+  // --- Python KML Service ---
+  getIt.registerLazySingleton<PythonServiceManager>(
+    () => PythonServiceManager(),
+  );
+  getIt.registerLazySingleton<Dio>(
+    () => DioFactory.create(
+      baseUrl: PythonServiceConfig.baseUrl,
+      getToken: () async => null,
+      enableLogging: AppConfig.enableLogging,
+    ),
+    instanceName: kmlServiceDioInstanceName,
+  );
+
   // --- Repositories ---
   // getIt.registerLazySingleton(() => AuthRepository(getIt()));
+  getIt.registerLazySingleton<KmlRepository>(
+    () => KmlRepositoryImpl(getIt<Dio>(instanceName: kmlServiceDioInstanceName)),
+  );
 
   // --- Use Cases ---
   // getIt.registerFactory(() => LoginUseCase(getIt()));
 }
+
+const String kmlServiceDioInstanceName = 'kmlService';

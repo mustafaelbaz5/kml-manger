@@ -5,6 +5,7 @@ class LocalizationManager {
 
   static const String translationsPath = 'assets/lang';
   static const Locale fallbackLocale = Locale('en');
+  static const Locale defaultLocale = Locale('ar');
 
   static const List<Locale> supportedLocales = [Locale('en'), Locale('ar')];
 }

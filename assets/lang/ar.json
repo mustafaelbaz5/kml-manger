@@ -79,5 +79,55 @@
       "no_geometry": "بدون geometry",
       "no_description": "بدون وصف"
     }
+  },
+  "kml_map": {
+    "title": "خريطة القطع",
+    "view_on_map": "عرض على الخريطة",
+    "legend_ok": "بدون مشاكل",
+    "legend_problem": "بها مشاكل"
+  },
+  "kml_detail": {
+    "section_location": "الموقع والجيومتري",
+    "section_description": "الوصف",
+    "section_raw_description": "الوصف الأصلي",
+    "folder_path": "المجلد",
+    "point_count": "عدد النقاط",
+    "area": "المساحة",
+    "square_meters": "م²",
+    "feddan": "فدان",
+    "bounding_box": "الحدود الجغرافية",
+    "geometry_valid": "جيومتري صحيحة",
+    "yes": "نعم",
+    "no": "لا",
+    "holding_number": "رقم الحيازة",
+    "owner_name": "المالك",
+    "national_id": "الرقم القومي",
+    "association_name": "الجمعية",
+    "basin_name": "الحوض",
+    "land_number": "رقم الأرض",
+    "description_area": "المساحة (كما وردت)",
+    "crop_type": "نوع الزرع",
+    "notes": "ملاحظات",
+    "no_description": "لا يوجد وصف لهذه القطعة."
+  },
+  "kml_settings": {
+    "title": "إعدادات فحص الجيومتري",
+    "description": "الفروق الأقل من حدود الفجوة/التداخل تعتبر بسيطة؛ أي شيء أعلى منها يحتاج مراجعة يدوية قبل أي تصحيح.",
+    "gap_threshold": "حد الفجوة",
+    "overlap_threshold": "حد التداخل",
+    "save": "حفظ"
+  },
+  "kml_geometry_qc": {
+    "title": "مشاكل الجيومتري",
+    "no_issues": "لا توجد مشاكل جيومترية.",
+    "kind": {
+      "invalid_geometry": "جيومتري غير صحيحة",
+      "self_intersection": "تقاطع ذاتي",
+      "gap": "فجوة",
+      "overlap": "تداخل",
+      "near_duplicate": "تطابق شبه كامل"
+    },
+    "severity_small": "بسيطة",
+    "severity_large": "تحتاج مراجعة"
   }
 }

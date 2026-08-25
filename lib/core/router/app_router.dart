@@ -3,7 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:kml_manger_app/core/router/routes.dart';
 import 'package:kml_manger_app/features/about/ui/about_screen.dart';
-import 'package:kml_manger_app/features/kml_manager/ui/kml_import_screen.dart';
+import 'package:kml_manger_app/features/kml_manager/ui/import/kml_import_screen.dart';
 
 class AppRouter {
   AppRouter._();

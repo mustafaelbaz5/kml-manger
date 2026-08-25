@@ -26,6 +26,20 @@ class ParsedDescription(BaseModel):
     has_description: bool
 
 
+class BoundingBox(BaseModel):
+    min_lon: float
+    min_lat: float
+    max_lon: float
+    max_lat: float
+
+
+class GeometryMetrics(BaseModel):
+    point_count: int
+    area_square_meters: float
+    is_valid: bool
+    bounding_box: BoundingBox
+
+
 class Placemark(BaseModel):
     index: int
     raw_title: str
@@ -33,6 +47,7 @@ class Placemark(BaseModel):
     folder_path: list[str]
     coordinates: list[list[tuple[float, float]]] | None
     description: ParsedDescription
+    geometry_metrics: GeometryMetrics | None
     has_geometry: bool
     has_description: bool
     problems: list[str]
@@ -51,10 +66,19 @@ class Statistics(BaseModel):
     problems: dict[str, ProblemStat]
 
 
+class GeometryIssueSchema(BaseModel):
+    kind: str
+    placemark_indices: list[int]
+    severity: str
+    distance_meters: float | None = None
+    area_square_meters: float | None = None
+
+
 class AnalyzeResponse(BaseModel):
     file_name: str
     statistics: Statistics
     placemarks: list[Placemark]
+    geometry_issues: list[GeometryIssueSchema]
 
 
 class HealthResponse(BaseModel):

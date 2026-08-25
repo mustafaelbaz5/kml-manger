@@ -79,5 +79,55 @@
       "no_geometry": "No Geometry",
       "no_description": "No Description"
     }
+  },
+  "kml_map": {
+    "title": "Parcel Map",
+    "view_on_map": "View on Map",
+    "legend_ok": "No Issues",
+    "legend_problem": "Has Issues"
+  },
+  "kml_detail": {
+    "section_location": "Location & Geometry",
+    "section_description": "Description",
+    "section_raw_description": "Raw Description",
+    "folder_path": "Folder",
+    "point_count": "Points",
+    "area": "Area",
+    "square_meters": "m²",
+    "feddan": "feddan",
+    "bounding_box": "Bounding Box",
+    "geometry_valid": "Valid Geometry",
+    "yes": "Yes",
+    "no": "No",
+    "holding_number": "Holding No.",
+    "owner_name": "Owner",
+    "national_id": "National ID",
+    "association_name": "Association",
+    "basin_name": "Basin",
+    "land_number": "Land No.",
+    "description_area": "Area (as written)",
+    "crop_type": "Crop Type",
+    "notes": "Notes",
+    "no_description": "No description available for this parcel."
+  },
+  "kml_settings": {
+    "title": "Geometry QC Settings",
+    "description": "Differences below the gap/overlap thresholds are treated as minor; anything above requires manual review before any correction.",
+    "gap_threshold": "Gap Threshold",
+    "overlap_threshold": "Overlap Threshold",
+    "save": "Save"
+  },
+  "kml_geometry_qc": {
+    "title": "Geometry Issues",
+    "no_issues": "No geometry issues detected.",
+    "kind": {
+      "invalid_geometry": "Invalid Geometry",
+      "self_intersection": "Self-Intersection",
+      "gap": "Gap",
+      "overlap": "Overlap",
+      "near_duplicate": "Near-Duplicate"
+    },
+    "severity_small": "Minor",
+    "severity_large": "Needs Review"
   }
 }
