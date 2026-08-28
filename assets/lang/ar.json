@@ -147,5 +147,14 @@
     "export_button": "تصدير KML المصحح",
     "save_dialog_title": "حفظ KML المصحح",
     "success_message": "اكتمل التصدير. تم تغيير {count} قطعة."
+  },
+  "kml_duplicates": {
+    "title": "الـ ID المكررة",
+    "none_remaining": "لا توجد IDs مكررة متبقية.",
+    "id_label": "ID: {id}",
+    "assign_new_id": "تعيين ID جديد",
+    "old_id_reference": "ID القديم: {id}",
+    "copy_old_id": "نسخ الـ ID القديم",
+    "new_id_label": "ID الجديد"
   }
 }

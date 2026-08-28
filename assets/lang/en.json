@@ -147,5 +147,14 @@
     "export_button": "Export Corrected KML",
     "save_dialog_title": "Save Corrected KML",
     "success_message": "Export complete. {count} parcel(s) changed."
+  },
+  "kml_duplicates": {
+    "title": "Duplicate IDs",
+    "none_remaining": "No duplicate IDs remaining.",
+    "id_label": "ID: {id}",
+    "assign_new_id": "Assign New ID",
+    "old_id_reference": "Old ID: {id}",
+    "copy_old_id": "Copy old ID",
+    "new_id_label": "New ID"
   }
 }

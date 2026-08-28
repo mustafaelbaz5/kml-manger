@@ -11,6 +11,7 @@ import '../../data/models/geometry_issue.dart';
 import '../../data/models/kml_analysis.dart';
 import '../../data/models/placemark.dart';
 import '../../editing/cubit/edit_session_cubit.dart';
+import '../duplicates/kml_duplicates_button.dart';
 import '../export/kml_change_log_button.dart';
 import 'kml_map_legend.dart';
 import 'kml_map_polygon_layer.dart';
@@ -114,7 +115,11 @@ class _KmlWorkspaceScreenState extends State<KmlWorkspaceScreen> {
           title: Text(widget.analysis.fileName),
           backgroundColor: colors.background,
           elevation: 0,
-          actions: const [KmlChangeLogButton(), SizedBox(width: 8)],
+          actions: const [
+            KmlDuplicatesButton(),
+            KmlChangeLogButton(),
+            SizedBox(width: 8),
+          ],
         ),
         body: Row(
           children: [
