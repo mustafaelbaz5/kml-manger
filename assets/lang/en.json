@@ -1,6 +1,17 @@
 {
   "app_title": "My App",
   "welcome": "Welcome",
+  "app_dialogs": {
+    "info": "Info",
+    "success": "Success",
+    "error": "Error",
+    "warning": "Warning",
+    "confirm": "Confirm",
+    "ok": "OK",
+    "close": "Close",
+    "yes": "Yes",
+    "no": "No"
+  },
   "errors": {
     "no_internet": "No internet connection. Please check your network.",
     "timeout": "Request timeout. Please try again.",
