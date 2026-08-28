@@ -36,6 +36,10 @@ _FIELD_LABELS: dict[str, str] = {
     "ملاحظات": "notes",
 }
 
+# Public alias — export_service.py needs the label->field mapping to write
+# edited values back into the raw description text.
+FIELD_LABELS = _FIELD_LABELS
+
 _TAG_RE = re.compile(r"<[^>]+>")
 _SEGMENT_PATTERN = re.compile(r"^\s*([^:：]+?)\s*[:：]\s*(.*)$")
 

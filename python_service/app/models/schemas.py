@@ -84,3 +84,43 @@ class AnalyzeResponse(BaseModel):
 class HealthResponse(BaseModel):
     status: str
     version: str
+
+
+class GeometryFixPreviewRequest(BaseModel):
+    issue: GeometryIssueSchema
+    coordinates_by_index: dict[int, list[list[tuple[float, float]]]]
+    gap_threshold_meters: float = 0.05
+
+
+class GeometryFixPreviewResponse(BaseModel):
+    issue: GeometryIssueSchema
+    before: dict[int, list[list[tuple[float, float]]]]
+    after: dict[int, list[list[tuple[float, float]]]]
+    is_fixable: bool
+
+
+class DescriptionFieldEdit(BaseModel):
+    field: str
+    value: str | None
+
+
+class PlacemarkEditRequest(BaseModel):
+    placemark_index: int
+    title: str | None = None
+    description_field_overrides: dict[str, str | None] | None = None
+
+
+class GeometryFixApplyRequest(BaseModel):
+    placemark_index: int
+    coordinates: list[list[tuple[float, float]]]
+
+
+class ExportRequest(BaseModel):
+    edits: list[PlacemarkEditRequest] = []
+    geometry_fixes: list[GeometryFixApplyRequest] = []
+
+
+class ExportResponse(BaseModel):
+    file_name: str
+    kml_base64: str
+    changed_placemark_count: int

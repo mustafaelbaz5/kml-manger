@@ -20,9 +20,7 @@ from dataclasses import dataclass
 from shapely.geometry import Polygon
 from shapely.strtree import STRtree
 
-# Meters-per-degree approximation is fine here — same equirectangular
-# assumption already used in geometry_metrics.py for small parcels.
-_METERS_PER_DEGREE_LAT = 111_320.0
+from app.services.geo_projection import METERS_PER_DEGREE_LAT, meters_per_degree_lon
 
 
 @dataclass
@@ -46,17 +44,11 @@ def _to_polygon(coordinates: list[list[tuple[float, float]]] | None) -> Polygon 
         return None
 
 
-def _meters_per_degree_lon(lat: float) -> float:
-    import math
-
-    return _METERS_PER_DEGREE_LAT * max(math.cos(math.radians(lat)), 0.01)
-
-
 def _project_to_meters(polygon: Polygon, mean_lat: float) -> Polygon:
     from shapely.affinity import affine_transform
 
-    lon_scale = _meters_per_degree_lon(mean_lat)
-    lat_scale = _METERS_PER_DEGREE_LAT
+    lon_scale = meters_per_degree_lon(mean_lat)
+    lat_scale = METERS_PER_DEGREE_LAT
     return affine_transform(polygon, [lon_scale, 0, 0, lat_scale, 0, 0])
 
 
@@ -133,7 +125,7 @@ def detect_geometry_issues(
 
 
 def _buffer_degrees(meters: float) -> float:
-    return (meters * 2) / _METERS_PER_DEGREE_LAT
+    return (meters * 2) / METERS_PER_DEGREE_LAT
 
 
 def _check_pair(
