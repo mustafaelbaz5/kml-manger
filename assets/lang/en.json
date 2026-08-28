@@ -129,5 +129,23 @@
     },
     "severity_small": "Minor",
     "severity_large": "Needs Review"
+  },
+  "kml_editing": {
+    "change_log_title": "Changes",
+    "no_changes": "No changes made yet.",
+    "duplicate_id_error": "This ID is already used by another parcel."
+  },
+  "kml_geometry_fix": {
+    "title": "Review Geometry Fix",
+    "before": "Before",
+    "after": "After",
+    "approve": "Approve Fix",
+    "reject": "Reject",
+    "not_fixable": "This issue type can't be auto-corrected and needs manual redrawing."
+  },
+  "kml_export": {
+    "export_button": "Export Corrected KML",
+    "save_dialog_title": "Save Corrected KML",
+    "success_message": "Export complete. {count} parcel(s) changed."
   }
 }

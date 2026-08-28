@@ -60,8 +60,12 @@ class _KmlImportView extends StatelessWidget {
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: rw(24)),
                 child: state.status == KmlImportStatus.success &&
-                        state.analysis != null
-                    ? KmlAnalysisResultView(analysis: state.analysis!)
+                        state.analysis != null &&
+                        state.sourceFilePath != null
+                    ? KmlAnalysisResultView(
+                        analysis: state.analysis!,
+                        sourceFilePath: state.sourceFilePath!,
+                      )
                     : Column(
                         children: [
                           verticalSpacing(24),

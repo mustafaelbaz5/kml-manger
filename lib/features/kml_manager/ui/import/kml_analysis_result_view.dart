@@ -11,9 +11,14 @@ import '../shared/kml_problems_table.dart';
 import '../shared/kml_statistics_grid.dart';
 
 class KmlAnalysisResultView extends StatelessWidget {
-  const KmlAnalysisResultView({super.key, required this.analysis});
+  const KmlAnalysisResultView({
+    super.key,
+    required this.analysis,
+    required this.sourceFilePath,
+  });
 
   final KmlAnalysis analysis;
+  final String sourceFilePath;
 
   @override
   Widget build(final BuildContext context) {
@@ -40,7 +45,10 @@ class KmlAnalysisResultView extends StatelessWidget {
                 size: CustomButtonSize.small,
                 prefixIcon: const Icon(Icons.map_outlined),
                 onPressed: () => context.push(
-                  KmlWorkspaceScreen(analysis: analysis),
+                  KmlWorkspaceScreen(
+                    analysis: analysis,
+                    sourceFilePath: sourceFilePath,
+                  ),
                 ),
               ),
             ],

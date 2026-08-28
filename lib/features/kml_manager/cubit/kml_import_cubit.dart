@@ -52,7 +52,11 @@ class KmlImportCubit extends Cubit<KmlImportState> {
         overlapThresholdSquareMeters: settings.overlapThresholdSquareMeters,
       );
       emit(
-        state.copyWith(status: KmlImportStatus.success, analysis: analysis),
+        state.copyWith(
+          status: KmlImportStatus.success,
+          analysis: analysis,
+          sourceFilePath: file.path,
+        ),
       );
     } catch (error) {
       final failure = error is Failure

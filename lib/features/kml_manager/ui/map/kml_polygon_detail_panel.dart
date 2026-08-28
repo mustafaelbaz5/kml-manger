@@ -6,6 +6,7 @@ import '../../../../core/utils/extensions/context_ext.dart';
 import '../../../../core/utils/spacing.dart';
 import '../../data/models/placemark.dart';
 import '../shared/kml_problem_category_meta.dart';
+import 'kml_editable_title_field.dart';
 import 'kml_polygon_detail_section.dart';
 
 /// Full detail panel for a selected polygon: title, description (parsed +
@@ -38,14 +39,7 @@ class KmlPolygonDetailPanel extends StatelessWidget {
           children: [
             Row(
               children: [
-                Expanded(
-                  child: Text(
-                    placemark.displayTitle,
-                    style: AppTextStyles.font18SemiBold.copyWith(
-                      color: colors.textPrimary,
-                    ),
-                  ),
-                ),
+                Expanded(child: KmlEditableTitleField(placemark: placemark)),
                 IconButton(
                   icon: const Icon(Icons.close_rounded),
                   onPressed: onClose,

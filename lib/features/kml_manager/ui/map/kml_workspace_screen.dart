@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../../../core/di/dependency_injection.dart';
 import '../../../../core/utils/extensions/context_ext.dart';
 import '../../../../core/utils/spacing.dart';
+import '../../data/kml_repository.dart';
 import '../../data/models/geometry_issue.dart';
 import '../../data/models/kml_analysis.dart';
 import '../../data/models/placemark.dart';
+import '../../editing/cubit/edit_session_cubit.dart';
+import '../export/kml_change_log_button.dart';
 import 'kml_map_legend.dart';
 import 'kml_map_polygon_layer.dart';
 import 'kml_polygon_detail_panel.dart';
@@ -16,9 +21,14 @@ import 'kml_workspace_side_panel.dart';
 /// side, sharing a single selection state so tapping any of them drives the
 /// others (table row -> map focus, map tap -> detail panel, issue -> map focus).
 class KmlWorkspaceScreen extends StatefulWidget {
-  const KmlWorkspaceScreen({super.key, required this.analysis});
+  const KmlWorkspaceScreen({
+    super.key,
+    required this.analysis,
+    required this.sourceFilePath,
+  });
 
   final KmlAnalysis analysis;
+  final String sourceFilePath;
 
   @override
   State<KmlWorkspaceScreen> createState() => _KmlWorkspaceScreenState();
@@ -92,36 +102,44 @@ class _KmlWorkspaceScreenState extends State<KmlWorkspaceScreen> {
   Widget build(final BuildContext context) {
     final colors = context.customColors;
 
-    return Scaffold(
-      backgroundColor: colors.background,
-      appBar: AppBar(
-        title: Text(widget.analysis.fileName),
-        backgroundColor: colors.background,
-        elevation: 0,
+    return BlocProvider(
+      create: (final _) => EditSessionCubit(
+        analysis: widget.analysis,
+        repository: getIt<KmlRepository>(),
+        sourceFilePath: widget.sourceFilePath,
       ),
-      body: Row(
-        children: [
-          Expanded(flex: 3, child: _buildMap()),
-          if (_selectedPlacemark != null)
-            SizedBox(
-              width: rw(340),
-              child: KmlPolygonDetailPanel(
-                placemark: _selectedPlacemark!,
-                onClose: () => setState(() => _selectedPlacemark = null),
+      child: Scaffold(
+        backgroundColor: colors.background,
+        appBar: AppBar(
+          title: Text(widget.analysis.fileName),
+          backgroundColor: colors.background,
+          elevation: 0,
+          actions: const [KmlChangeLogButton(), SizedBox(width: 8)],
+        ),
+        body: Row(
+          children: [
+            Expanded(flex: 3, child: _buildMap()),
+            if (_selectedPlacemark != null)
+              SizedBox(
+                width: rw(340),
+                child: KmlPolygonDetailPanel(
+                  placemark: _selectedPlacemark!,
+                  onClose: () => setState(() => _selectedPlacemark = null),
+                ),
+              ),
+            Expanded(
+              flex: 2,
+              child: KmlWorkspaceSidePanel(
+                analysis: widget.analysis,
+                selectedPlacemarkIndex: _selectedPlacemark?.index,
+                onPlacemarkSelected: (final placemark) =>
+                    _selectPlacemark(placemark, moveMap: true),
+                selectedIssue: _selectedIssue,
+                onIssueSelected: _selectIssue,
               ),
             ),
-          Expanded(
-            flex: 2,
-            child: KmlWorkspaceSidePanel(
-              analysis: widget.analysis,
-              selectedPlacemarkIndex: _selectedPlacemark?.index,
-              onPlacemarkSelected: (final placemark) =>
-                  _selectPlacemark(placemark, moveMap: true),
-              selectedIssue: _selectedIssue,
-              onIssueSelected: _selectIssue,
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

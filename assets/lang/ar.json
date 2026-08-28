@@ -129,5 +129,23 @@
     },
     "severity_small": "بسيطة",
     "severity_large": "تحتاج مراجعة"
+  },
+  "kml_editing": {
+    "change_log_title": "التغييرات",
+    "no_changes": "لا توجد تغييرات حتى الآن.",
+    "duplicate_id_error": "هذا الـ ID مستخدم بالفعل في قطعة أخرى."
+  },
+  "kml_geometry_fix": {
+    "title": "مراجعة تصحيح الجيومتري",
+    "before": "قبل",
+    "after": "بعد",
+    "approve": "اعتماد التصحيح",
+    "reject": "رفض",
+    "not_fixable": "هذا النوع من المشاكل لا يمكن تصحيحه تلقائيًا ويحتاج إعادة رسم يدوي."
+  },
+  "kml_export": {
+    "export_button": "تصدير KML المصحح",
+    "save_dialog_title": "حفظ KML المصحح",
+    "success_message": "اكتمل التصدير. تم تغيير {count} قطعة."
   }
 }

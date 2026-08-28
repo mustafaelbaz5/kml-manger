@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/themes/app_colors.dart';
 import '../../../../core/themes/app_text_styles.dart';
@@ -7,6 +8,8 @@ import '../../../../core/utils/extensions/context_ext.dart';
 import '../../../../core/utils/spacing.dart';
 import '../../data/models/geometry_issue.dart';
 import '../../data/models/placemark.dart';
+import '../../editing/cubit/edit_session_cubit.dart';
+import '../map/kml_geometry_fix_dialog.dart';
 
 class KmlGeometryIssueRow extends StatelessWidget {
   const KmlGeometryIssueRow({
@@ -21,6 +24,8 @@ class KmlGeometryIssueRow extends StatelessWidget {
   final List<Placemark> placemarks;
   final bool isSelected;
   final VoidCallback? onTap;
+
+  bool get _isFixable => issue.kind == 'gap' || issue.kind == 'overlap';
 
   String _titleFor(final int index) {
     final match = placemarks.where((final p) => p.index == index);
@@ -81,8 +86,29 @@ class KmlGeometryIssueRow extends StatelessWidget {
                 style: AppTextStyles.font12Regular.copyWith(color: severityColor),
               ),
             ),
+            if (_isFixable) ...[
+              horizontalSpacing(8),
+              IconButton(
+                icon: const Icon(Icons.build_outlined),
+                iconSize: 18,
+                tooltip: 'kml_geometry_fix.title'.tr(),
+                color: colors.iconSecondary,
+                onPressed: () => _openFixDialog(context),
+              ),
+            ],
           ],
         ),
+      ),
+    );
+  }
+
+  void _openFixDialog(final BuildContext context) {
+    final editSessionCubit = context.read<EditSessionCubit>();
+    showDialog<void>(
+      context: context,
+      builder: (final _) => BlocProvider.value(
+        value: editSessionCubit,
+        child: KmlGeometryFixDialog(issue: issue, placemarks: placemarks),
       ),
     );
   }
